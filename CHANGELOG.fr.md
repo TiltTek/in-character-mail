@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=2085b56cd712065ede727b3c9b6b8f4e8f6dc8fe685b44c69728fdb425668f93 -->
+<!-- phil-dev source-sha256=d1649d46a31e612d97f3910ddcb93ca0bbc999c788f0fd41e06af40e13be2c47 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,22 @@
 Tous les changements notables de `tilttek/in-character-mail` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.0-alpha - 2026-12-16
+
+Un magasin de l'application garde `Letter::$withdrawnRecipients`.
+
+### Sécurité
+
+- `withdraw()` retire le correspondant des lettres encore en chemin vers lui, retenues comprises : une telle lettre ne
+  le rejoint plus quand son jour arrive, même s'il est inscrit de nouveau. `Letter::$withdrawnRecipients`, `reaches()`
+  et `withdrawnFrom()` ; la boîte de réception, `view()`, `open()`, `solve()` et les réponses partagent le contrôle
+  (audit T-17).
+- Un refus ne dit plus à un membre qu'une lettre existe : `view()`, `open()` et `solve()` lèvent
+  `Exception\LetterNotFound` pour une lettre que le membre ne lit pas, comme pour une lettre qui n'existe pas ; `send()`
+  refuse une réponse à l'une comme à l'autre par la même `Exception\NotAllowed` ; `intercept()`, `release()`,
+  `reschedule()` et `lose()` répondent à un autre membre que le meneur de la campagne de la lettre par
+  `Exception\LetterNotFound`, sans nommer la campagne. `letter()` reste la recherche de l'application (audit T-75).
 
 ## 0.1.0-alpha - 2026-12-11
 
