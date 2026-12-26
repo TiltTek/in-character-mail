@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=d1649d46a31e612d97f3910ddcb93ca0bbc999c788f0fd41e06af40e13be2c47 -->
+<!-- phil-dev source-sha256=487322ca8258ceee03a5586f0582dcc254d727f4bd9a7a84b3998e1b349539f1 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,14 @@
 Tous les changements notables de `tilttek/in-character-mail` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.1-alpha - 2026-12-26
+
+### Sécurité
+
+- `withdraw()` retire un correspondant inscrit de nouveau dont une lettre, en chemin, retenue ou perdue, portait déjà le
+  retrait précédent : le retrait était refusé et le membre restait dans la campagne, pour toujours si la lettre était
+  perdue.
 
 ## 0.2.0-alpha - 2026-12-16
 
